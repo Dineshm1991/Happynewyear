@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026 🎆</title>
+
+<!-- MOBILE FIX -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- FORCE BLOGGER MOBILE -->
+<meta name="HandheldFriendly" content="true">
+<meta name="MobileOptimized" content="width">
+
+<!-- FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Sofia&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:linear-gradient(180deg,#050505,#000);
+  color:#fff;
+  text-align:center;
+  min-height:100vh;
+  padding-bottom:120px;
+}
+h1{
+  font-family:'Sofia',cursive;
+  color:#ffd700;
+  margin:20px 0;
+  font-size:2rem;
+}
+.card{
+  width:92%;
+  max-width:360px;
+  margin:15px auto;
+  background:#0d0d0d;
+  padding:20px;
+  border-radius:22px;
+  box-shadow:0 0 25px rgba(255,215,0,.25);
+}
+input{
+  width:100%;
+  padding:12px;
+  border-radius:25px;
+  border:none;
+  margin:10px 0;
+  text-align:center;
+  font-size:16px;
+}
+button{
+  background:#00f7ff;
+  color:#000;
+  padding:12px 20px;
+  border:none;
+  border-radius:30px;
+  font-weight:700;
+  font-size:16px;
+}
+.frame{
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  border:5px solid #ffd700;
+  margin:15px auto;
+  overflow:hidden;
+  display:none;
+}
+.frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+#shayari{
+  margin-top:15px;
+  font-family:'Sofia',cursive;
+  font-size:1.2rem;
+  color:#ffd700;
+}
+.whatsapp{
+  position:fixed;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#25d366;
+  color:#fff;
+  padding:14px 26px;
+  border-radius:40px;
+  font-size:1.1rem;
+  z-index:9999;
+}
+.ad{
+  margin:20px;
+  padding:10px;
+  background:#111;
+  border-radius:12px;
+  font-size:12px;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎆 Happy New Year 2026 🎆</h1>
+
+<!-- ADSTERRA_AD_SLOT -->
+<div class="ad">TOP AD</div>
+
+<div class="card">
+  <input id="username" placeholder="Enter Your Name">
+
+  <input type="file" accept="image/*" onchange="uploadPhoto(this)">
+
+  <div class="frame" id="frame">
+    <img id="photo">
+  </div>
+
+  <button onclick="playShayari()">🎙 Play Shayari</button>
+  <div id="shayari"></div>
+</div>
+
+<!-- ADSTERRA_AD_SLOT -->
+<div class="ad">MIDDLE AD</div>
+
+<a class="whatsapp" onclick="shareWA()">
+<i class="fab fa-whatsapp"></i> Share on WhatsApp
+</a>
+
+<!-- ADSTERRA_AD_SLOT -->
+<div class="ad">BOTTOM AD</div>
+
+<script>
+document.addEventListener("contextmenu",e=>e.preventDefault());
+
+/* LOAD FROM URL */
+const p=new URLSearchParams(location.search);
+if(p.get("name")) username.value=p.get("name");
+if(p.get("img")){
+  photo.src=p.get("img");
+  frame.style.display="block";
+}
+
+/* UPLOAD IMAGE */
+function uploadPhoto(input){
+  const file=input.files[0];
+  if(!file) return;
+
+  const f=new FormData();
+  f.append("image",file);
+
+  fetch("https://api.imgbb.com/1/upload?key=YOUR_IMGBB_API_KEY_HERE",{
+    method:"POST",
+    body:f
+  })
+  .then(r=>r.json())
+  .then(d=>{
+    const url=d.data.url;
+    photo.src=url;
+    frame.style.display="block";
+    p.set("img",url);
+    history.replaceState(null,"","?"+p.toString());
+  });
+}
+
+/* SHAYARI + VOICE */
+const shayari=[
+"नया साल लाए खुशियाँ अपार ✨",
+"हर सपना हो जाए साकार 🌟",
+"2026 बने खुशियों का उपहार 🎆"
+];
+function playShayari(){
+  const t=shayari.join(" ");
+  document.getElementById("shayari").innerText=t;
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang="hi-IN";
+  speechSynthesis.speak(u);
+}
+
+/* WHATSAPP */
+function shareWA(){
+  const name=username.value||"Someone";
+  p.set("name",name);
+  const url=location.origin+location.pathname+"?"+p.toString();
+  const msg=`${name} has sent you a Happy New Year 2026 greeting 🎁✨\n${url}`;
+  window.open("https://wa.me/?text="+encodeURIComponent(msg));
+}
+</script>
+
+</body>
+</html>
